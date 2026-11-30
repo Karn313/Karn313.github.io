@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karanjeet Singh · Backend Engineer</title>
+  <meta name="description" content="Karanjeet Singh, backend engineer. Production Python with FastAPI, Flask, NoSQL (MongoDB, Redis), Celery and Temporal. Off the keyboard: gym, travel and music.">
+  <meta property="og:title" content="Karanjeet Singh · Backend Engineer">
+  <meta property="og:description" content="I build the systems behind the screen. Explore my work, see how it runs, and meet the person behind it.">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0A0A'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='28' font-weight='700' fill='%23EDEDED'%3EKS%3C/text%3E%3C/svg%3E">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('ks-theme') || 'dark'; } catch (e) {}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <canvas id="bg-grid" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a href="#home" class="logo"><span class="logo-mark">KS</span><span class="logo-text">karanjeet<span class="blink">_</span></span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#work"><i>01</i>work</a>
+      <a href="#demos"><i>02</i>demos</a>
+      <a href="#skills"><i>03</i>skills</a>
+      <a href="#life"><i>04</i>life</a>
+      <a href="#contact"><i>05</i>contact</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="tool-btn" id="open-palette" aria-label="Open command menu"><span class="long">menu </span>Ctrl K</button>
+      <button class="tool-btn" id="theme-toggle" aria-label="Switch between dark and light">light</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="band hero-band">
+      <div class="wrap hero">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="pulse-dot"></span> Open to interesting backend problems <span class="sep">/</span> Faridabad, IN <span class="sep">/</span> <span id="local-time">--:--</span> IST</p>
+          <h1>Karanjeet Singh <em>builds the systems behind the screen.</em></h1>
+          <p class="hero-role">Backend Engineer &middot; <span id="rotator" class="rotator">FastAPI services</span></p>
+          <p class="hero-sub">2+ years shipping production Python. I built <b>Console</b> from scratch, a platform that onboards <b>10,000+ users</b>, and I lead the team that runs it. Off the keyboard: gym, travel and music.</p>
+          <div class="hero-cta">
+            <a href="#demos" class="btn btn-primary magnetic">See my systems work</a>
+            <a href="Karanjeet_Singh_Resume.pdf" class="btn btn-ghost magnetic" download>Resume ↓</a>
+          </div>
+        </div>
+        <div class="terminal hero-term reveal" aria-label="Intro terminal">
+          <div class="term-bar"><span></span><span></span><span></span><em>karanjeet@surepass: ~</em></div>
+          <pre class="term-body" id="hero-term" aria-live="polite"></pre>
+        </div>
+
+        <div class="stats-block reveal">
+          <div class="stats" aria-label="Numbers">
+            <div class="stat" data-story="Console onboards API clients and their tenants, from signup to production access."><strong data-count="10000" data-suffix="+">0</strong><span>users onboarded</span></div>
+            <div class="stat" data-story="Onboarding, per-client permissions, plans and multi-stage approvals."><strong data-count="270" data-suffix="+">0</strong><span>REST endpoints</span></div>
+            <div class="stat" data-story="Top contributor on the platform I lead with a team of 3 engineers."><strong data-count="750" data-suffix="+">0</strong><span>commits</span></div>
+            <div class="stat" data-story="Moved core modules to async MongoDB (Beanie) and async httpx."><strong data-count="40" data-suffix="%">0</strong><span>more throughput</span></div>
+            <div class="stat" data-story="Split Celery work across queues and fixed retries on 130+ tasks."><strong data-count="50" data-suffix="%">0</strong><span>fewer task failures</span></div>
+          </div>
+          <p class="story-line" id="story-line">› hover a number for the story behind it</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="band alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2><span class="section-num">01</span> Where I've worked</h2>
+          <p>Surepass Technologies, Faridabad · Jun 2024 to now. Pick a role, then open any card.</p>
+        </div>
+        <div class="exp reveal">
+          <div class="exp-tabs" role="tablist">
+            <button class="exp-tab active" role="tab" data-role="sde"><span>SDE</span><small>Oct 2024 – now</small></button>
+            <button class="exp-tab" role="tab" data-role="intern"><span>Python Intern</span><small>Jun – Sep 2024</small></button>
+            <div class="exp-progress"><div class="exp-progress-fill" id="exp-fill"></div></div>
+          </div>
+          <div class="exp-main">
+            <div class="exp-role" id="exp-role"></div>
+            <div class="exp-panel" id="exp-panel" role="tabpanel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMOS -->
+    <section id="demos" class="band">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2><span class="section-num">02</span> See how it works</h2>
+          <p>Small live versions of problems I've solved in production. Press the buttons and break things.</p>
+        </div>
+        <div class="demo reveal">
+          <div class="demo-tabs" role="tablist">
+            <button class="demo-tab active" data-demo="req"><i>A</i>Request journey</button>
+            <button class="demo-tab" data-demo="race"><i>B</i>Double-credit bug</button>
+            <button class="demo-tab" data-demo="queue"><i>C</i>Celery queues</button>
+            <button class="demo-tab" data-demo="rag"><i>D</i>RAG answers</button>
+          </div>
+
+          <div class="demo-panel active" data-panel="req">
+            <div class="demo-side">
+              <h3>A request's journey</h3>
+              <span class="chip">JWT · Redis · HMAC</span>
+              <p>Every client call goes through auth, a Redis cache and a signed proxy before it reaches the KYC APIs. Tap a node to see what it does.</p>
+              <div class="play-controls">
+                <button class="btn btn-small" id="send-req">Send request</button>
+                <label class="toggle"><input type="checkbox" id="warm-cache" checked><span></span> warm cache</label>
+              </div>
+            </div>
+            <div class="demo-stage">
+              <div class="pipeline" id="pipeline">
+                <div class="node" data-info="The client calls Console with a JWT in a cookie or header.">Client</div>
+                <div class="node" data-info="JWT verified against a Redis session; the session version must match.">Auth</div>
+                <div class="node" data-info="The user is cached in Redis, so most requests never touch MongoDB.">Cache</div>
+                <div class="node" data-info="The request is HMAC-signed and forwarded over pooled async httpx.">Proxy</div>
+                <div class="node" data-info="The KYC API answers; listeners queue Celery tasks on matching routes.">KYC</div>
+                <span class="packet" id="packet"></span>
+              </div>
+              <pre class="mini-log" id="req-log">// send a request</pre>
+            </div>
+          </div>
+
+          <div class="demo-panel" data-panel="race">
+            <div class="demo-side">
+              <h3>The double-credit bug</h3>
+              <span class="chip">Redis lock · atomic update</span>
+              <p>Two bank webhooks for the same ₹1,000 payment arrive at the same moment. Try it without the lock first.</p>
+              <div class="play-controls">
+                <button class="btn btn-small" id="fire-race">Fire both webhooks</button>
+                <label class="toggle"><input type="checkbox" id="use-lock"><span></span> lock + UTR dedup</label>
+              </div>
+            </div>
+            <div class="demo-stage">
+              <div class="race">
+                <div class="race-lanes">
+                  <div class="lane"><span class="hook" id="hook-a">webhook A</span></div>
+                  <div class="lane"><span class="hook" id="hook-b">webhook B</span></div>
+                </div>
+                <div class="wallet"><small>wallet</small><strong id="wallet">₹0</strong><em id="wallet-note">expected ₹1,000</em></div>
+              </div>
+              <pre class="mini-log" id="race-log">// fire the webhooks</pre>
+            </div>
+          </div>
+
+          <div class="demo-panel" data-panel="queue">
+            <div class="demo-side">
+              <h3>Queues that don't fall over</h3>
+              <span class="chip">Celery · retries · backoff</span>
+              <p>Heavy analytics jobs used to starve the main queue. Separate queues and retries with backoff cut task failures by half.</p>
+              <div class="play-controls">
+                <button class="btn btn-small" id="enqueue">Enqueue 12 tasks</button>
+                <label class="toggle"><input type="checkbox" id="use-retry" checked><span></span> retries</label>
+              </div>
+            </div>
+            <div class="demo-stage">
+              <div class="queues">
+                <div class="queue"><small>main-worker-queue</small><div class="q-track" id="q-main"></div></div>
+                <div class="queue"><small>analytics-worker-queue</small><div class="q-track" id="q-analytics"></div></div>
+              </div>
+              <div class="q-stats"><span>done <b id="q-done">0</b></span><span>retried <b id="q-retry">0</b></span><span>failed <b id="q-failed">0</b></span></div>
+            </div>
+          </div>
+
+          <div class="demo-panel" data-panel="rag">
+            <div class="demo-side">
+              <h3>Answers with sources</h3>
+              <span class="chip">RAG · embeddings</span>
+              <p>My document Q&amp;A system answers security questionnaires from 500+ PDFs, and every answer cites its source.</p>
+              <div class="rag-qs">
+                <button class="rag-q" data-q="0">Encrypted at rest?</button>
+                <button class="rag-q" data-q="1">2FA on admin?</button>
+                <button class="rag-q" data-q="2">Log retention?</button>
+              </div>
+            </div>
+            <div class="demo-stage">
+              <div class="rag-chunks" id="rag-chunks"></div>
+              <pre class="mini-log" id="rag-log">// pick a question</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="band alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2><span class="section-num">03</span> Skills</h2>
+          <p>Pick a layer and tap a skill to see where it runs. Or ask the terminal.</p>
+        </div>
+        <div class="skills-wrap">
+          <div class="skills-box reveal">
+            <div class="skill-tabs" id="skill-tabs"></div>
+            <div class="skill-chips" id="skill-chips"></div>
+            <div class="skill-detail" id="skill-detail"></div>
+          </div>
+          <div class="terminal play-term reveal">
+            <div class="term-bar"><span></span><span></span><span></span><em>ask me · type <b>help</b></em></div>
+            <div class="term-body" id="term-out"></div>
+            <form class="term-input" id="term-form" autocomplete="off">
+              <label for="term-in">guest:~$</label>
+              <input id="term-in" type="text" spellcheck="false" aria-label="Terminal command" placeholder="try: whoami">
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIFE -->
+    <section id="life" class="band">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2><span class="section-num">04</span> Off the clock</h2>
+          <p>What keeps my energy up outside work. All three are playable.</p>
+        </div>
+        <div class="life-grid">
+          <article class="life-card gym reveal">
+            <div class="life-top"><h3><i>a.</i>Gym</h3><div class="reps"><b id="reps">0</b>/10 reps</div></div>
+            <div class="gym-stage">
+              <svg viewBox="0 0 200 150" class="lifter" aria-hidden="true">
+                <line x1="10" y1="142" x2="190" y2="142" class="floor"/>
+                <g id="lifter-body">
+                  <line x1="91" y1="96" x2="84" y2="140" class="limb pants"/>
+                  <line x1="109" y1="96" x2="116" y2="140" class="limb pants"/>
+                  <rect x="86" y="58" width="28" height="42" rx="11" class="tank"/>
+                  <line id="ua-l" class="limb skin"/><line id="fa-l" class="limb skin"/>
+                  <line id="ua-r" class="limb skin"/><line id="fa-r" class="limb skin"/>
+                  <circle cx="100" cy="44" r="11" class="skin-fill"/>
+                  <rect x="89" y="36" width="22" height="4" rx="2" class="band-head"/>
+                  <circle cx="96" cy="45" r="1.4" class="eye"/><circle cx="104" cy="45" r="1.4" class="eye"/>
+                  <path id="mouth" d="M96 50 Q100 52 104 50" class="mouth"/>
+                  <circle cx="113" cy="40" r="2" class="sweat"/>
+                </g>
+                <g id="barbell">
+                  <line x1="38" y1="0" x2="162" y2="0" class="bar"/>
+                  <rect x="30" y="-13" width="9" height="26" rx="2" class="plate"/>
+                  <rect x="40" y="-9" width="6" height="18" rx="2" class="plate2"/>
+                  <rect x="161" y="-13" width="9" height="26" rx="2" class="plate"/>
+                  <rect x="154" y="-9" width="6" height="18" rx="2" class="plate2"/>
+                </g>
+              </svg>
+              <div class="rep-bar"><div id="rep-fill"></div></div>
+            </div>
+            <button class="btn btn-small btn-energy" id="lift">Lift</button>
+            <p class="life-msg" id="gym-msg">Press Lift. 10 reps is a PR.</p>
+          </article>
+
+          <article class="life-card travel reveal">
+            <div class="life-top"><h3><i>b.</i>Travel</h3><div class="reps">stamps <b id="stamps">0</b> · best <b id="best">0</b></div></div>
+            <div class="game-wrap">
+              <canvas id="game" tabindex="0" aria-label="Flying game: tap or press space to fly"></canvas>
+              <div class="game-overlay" id="game-overlay"><b>Fly and collect destinations</b><span>tap / space to fly · dodge the mountains</span><button class="btn btn-small btn-energy" id="game-start">Take off</button></div>
+            </div>
+            <p class="life-msg" id="travel-msg">New places reset my head. Help me collect a few.</p>
+          </article>
+
+          <article class="life-card music reveal">
+            <div class="life-top"><h3><i>c.</i>Music</h3><div class="reps" id="track">Deploy Friday</div></div>
+            <div class="player">
+              <div class="vinyl" id="vinyl"><div class="vinyl-label">KS</div></div>
+              <div class="eq" id="eq"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="play-controls">
+              <button class="btn btn-small btn-energy" id="play-music">Play</button>
+              <button class="btn btn-small btn-ghost" id="next-track">Next track</button>
+            </div>
+            <p class="life-msg">Headphones on = deep-work mode. A small lo-fi loop, generated live in your browser.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="band alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2><span class="section-num">05</span> Let's build something</h2>
+          <p>This form is an API call. Send it and your email app opens with the message ready.</p>
+        </div>
+        <div class="contact-wrap">
+          <form class="api-form terminal reveal" id="hire-form">
+            <div class="term-bar"><span></span><span></span><span></span><em>POST /api/v1/hire</em></div>
+            <div class="api-body">
+              <label><span>"name":</span><input name="name" required placeholder="your name" maxlength="80"></label>
+              <label><span>"company":</span><input name="company" placeholder="where you work" maxlength="80"></label>
+              <label><span>"message":</span><textarea name="message" required rows="3" placeholder="let's talk about..." maxlength="800"></textarea></label>
+            </div>
+            <div class="api-foot">
+              <button class="btn btn-primary btn-small" type="submit">Send request →</button>
+              <pre class="api-resp" id="api-resp"></pre>
+            </div>
+          </form>
+          <div class="side-info reveal">
+            <a href="mailto:singhkaranjeet767@gmail.com" class="link-card"><span>mail</span><b>singhkaranjeet767@gmail.com</b></a>
+            <a href="https://linkedin.com/in/karanjeet-singh-134752271" target="_blank" rel="noopener" class="link-card"><span>in</span><b>LinkedIn</b></a>
+            <a href="https://github.com/Karn313" target="_blank" rel="noopener" class="link-card"><span>git</span><b>GitHub</b></a>
+            <a href="Karanjeet_Singh_Resume.pdf" class="link-card" download><span>pdf</span><b>Resume</b></a>
+            <div class="wins">
+              <div class="win"><i>Education</i><b>B.Tech CSE</b><small>CGPA 8.4</small></div>
+              <div class="win"><i>Hackathon</i><b>Search app</b><small><em id="hack-clock">48:00:00</em></small></div>
+              <div class="win"><i>Growth</i><b>Intern → SDE</b><small>in 4 months</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Hand-built, no framework. © <span id="year"></span> Karanjeet Singh · <kbd>Ctrl</kbd> <kbd>K</kbd> for the menu · <kbd>`</kbd> for the terminal</p>
+  </footer>
+
+  <div class="palette" id="palette">
+    <div class="palette-box" role="dialog" aria-label="Command menu">
+      <input id="palette-in" type="text" spellcheck="false" autocomplete="off" placeholder="Jump to a section or run a command…" aria-label="Search commands">
+      <ul id="palette-list"></ul>
+      <p class="palette-hint">↑↓ move · enter run · esc close</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
