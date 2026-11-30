@@ -175,7 +175,7 @@
       { t: 'Background jobs', m: '-50% failures', d: 'Fixed Celery worker failures, split work across queues and reviewed retries on 130+ Celery tasks. Temporal for resumable multi-step workflows.', tags: ['Celery', 'Temporal'] },
       { t: 'Performance and deployment', m: '2s → 500ms', d: 'MongoDB indexing, query rewrites and Redis caching. A Cloudflare pre-cache script for the docs page. Docker on AWS EC2 with Dokploy and Sentry.', tags: ['MongoDB', 'Redis', 'Docker', 'AWS'] },
       { t: 'Self-recharge', m: '200+ txns/day', d: 'Bank virtual-account recharge: webhook intake, UTR deduplication, whitelisted-remitter checks, Celery balance credit and invoice emails.', tags: ['webhooks', 'Celery', 'idempotency'] },
-      { t: 'Video service and encryption', m: '50+ tenants', d: 'Set up a video microservice for sandbox and production with 50+ concurrent tenants, plus per-client RSA encryption of API payloads.', tags: ['microservice', 'RSA'] },
+      { t: 'Microservice rollout and encryption', m: '50+ tenants', d: 'Rolled out a product microservice for sandbox and production with 50+ concurrent tenants, plus per-client RSA encryption of API payloads.', tags: ['microservice', 'RSA'] },
       { t: 'Document Intelligence (RAG)', m: '95% accuracy', d: 'A Q&A system that reads 500+ PDF batches and answers security questionnaires with sourced answers, using chunking, embeddings, vector search and an LLM relevance filter.', tags: ['RAG', 'embeddings', 'LLM'] },
       { t: 'SureReach', m: '10,000+ records', d: 'An enrichment service that turned LinkedIn URLs into contact records, with rate limiting and deduplication.', tags: ['Flask', 'rate limits'] },
     ],
@@ -231,7 +231,7 @@
     reqBusy = true;
     const warm = $('#warm-cache').checked;
     const pipe = $('#pipeline').getBoundingClientRect();
-    reqLog.innerHTML = '<span class="t-muted">GET /production/api/v1/pan/verify</span>';
+    reqLog.innerHTML = '<span class="t-muted">GET /production/api/v1/records/lookup</span>';
     nodes.forEach((n) => n.classList.remove('lit'));
     packet.style.opacity = 1;
     const steps = [
@@ -407,7 +407,7 @@
       ['asyncio', 85, 'Async I/O migration that raised throughput by 40%.'],
       ['gRPC', 70, 'Protobuf contracts for service-to-service calls.'],
       ['System design', 85, 'HLD/LLD for Console and the features I lead.'],
-      ['Microservices', 80, 'Console coordinates sandbox, production, video and Superfin services.'],
+      ['Microservices', 80, 'Console coordinates sandbox, production and other product microservices.'],
       ['SQL', 70, 'PostgreSQL queries and reporting.'],
     ],
     'NoSQL & Data': [
