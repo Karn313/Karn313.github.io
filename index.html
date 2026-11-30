@@ -107,7 +107,7 @@
             <div class="demo-side">
               <h3>A request's journey</h3>
               <span class="chip">JWT · Redis · HMAC</span>
-              <p>Every client call goes through auth, a Redis cache and a signed proxy before it reaches the KYC APIs. Tap a node to see what it does.</p>
+              <p>Every client call goes through auth, a Redis cache and a signed proxy before it reaches the backend microservices. Tap a node to see what it does.</p>
               <div class="play-controls">
                 <button class="btn btn-small" id="send-req">Send request</button>
                 <label class="toggle"><input type="checkbox" id="warm-cache" checked><span></span> warm cache</label>
@@ -119,7 +119,7 @@
                 <div class="node" data-info="JWT verified against a Redis session; the session version must match.">Auth</div>
                 <div class="node" data-info="The user is cached in Redis, so most requests never touch MongoDB.">Cache</div>
                 <div class="node" data-info="The request is HMAC-signed and forwarded over pooled async httpx.">Proxy</div>
-                <div class="node" data-info="The KYC API answers; listeners queue Celery tasks on matching routes.">KYC</div>
+                <div class="node" data-info="The microservice answers; listeners queue Celery tasks on matching routes.">API</div>
                 <span class="packet" id="packet"></span>
               </div>
               <pre class="mini-log" id="req-log">// send a request</pre>

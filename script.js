@@ -167,7 +167,7 @@
   const experience = {
     sde: [
       { t: 'Console, platform lead', m: '750+ commits', d: 'Built Console from scratch and lead a team of 3 engineers as the top contributor. I design the HLD/LLD, plan the work, review pull requests and own releases.', tags: ['HLD/LLD', 'code review', 'releases'] },
-      { t: 'Access control', m: '270+ endpoints', d: 'Multi-tenant onboarding, per-client API permissions, plans and multi-stage approvals, behind an HMAC-signed proxy to the KYC APIs.', tags: ['FastAPI', 'RBAC', 'HMAC'] },
+      { t: 'Access control', m: '270+ endpoints', d: 'Multi-tenant onboarding, per-client API permissions, plans and multi-stage approvals, behind an HMAC-signed proxy to the backend microservices.', tags: ['FastAPI', 'RBAC', 'HMAC'] },
       { t: 'Auth and security', m: 'JWT · 2FA · passkeys', d: 'JWT auth with refresh token rotation, Redis sessions, RBAC, TOTP 2FA and passkey login. API token rotation, IP whitelisting and alerts for logins from a new IP, device or location.', tags: ['JWT', 'Redis', 'TOTP', 'Passkeys'] },
       { t: 'Payments and billing', m: '5,000+ txns', d: 'Razorpay recharge, postpaid accounts and billing analytics. Fixed a double-credit race condition with a per-user Redis lock and an atomic MongoDB update.', tags: ['Razorpay', 'Redis lock', 'MongoDB'] },
       { t: 'Sales automation', m: '1,000+ PDFs/mo', d: 'A pipeline that creates proposal PDFs and agreements, grants the proposed APIs and syncs deals to Salesmate CRM.', tags: ['Jinja2', 'S3', 'CRM'] },
@@ -175,7 +175,7 @@
       { t: 'Background jobs', m: '-50% failures', d: 'Fixed Celery worker failures, split work across queues and reviewed retries on 130+ Celery tasks. Temporal for resumable multi-step workflows.', tags: ['Celery', 'Temporal'] },
       { t: 'Performance and deployment', m: '2s → 500ms', d: 'MongoDB indexing, query rewrites and Redis caching. A Cloudflare pre-cache script for the docs page. Docker on AWS EC2 with Dokploy and Sentry.', tags: ['MongoDB', 'Redis', 'Docker', 'AWS'] },
       { t: 'Self-recharge', m: '200+ txns/day', d: 'Bank virtual-account recharge: webhook intake, UTR deduplication, whitelisted-remitter checks, Celery balance credit and invoice emails.', tags: ['webhooks', 'Celery', 'idempotency'] },
-      { t: 'Video KYC and encryption', m: '50+ tenants', d: 'Set up Video KYC (Superflow) for sandbox and production with 50+ concurrent tenants, plus per-client RSA encryption of API payloads.', tags: ['VKYC', 'RSA'] },
+      { t: 'Video service and encryption', m: '50+ tenants', d: 'Set up the Superflow video microservice for sandbox and production with 50+ concurrent tenants, plus per-client RSA encryption of API payloads.', tags: ['microservice', 'RSA'] },
       { t: 'Document Intelligence (RAG)', m: '95% accuracy', d: 'A Q&A system that reads 500+ PDF batches and answers security questionnaires with sourced answers, using chunking, embeddings, vector search and an LLM relevance filter.', tags: ['RAG', 'embeddings', 'LLM'] },
       { t: 'SureReach', m: '10,000+ records', d: 'An enrichment service that turned LinkedIn URLs into contact records, with rate limiting and deduplication.', tags: ['Flask', 'rate limits'] },
     ],
@@ -407,7 +407,7 @@
       ['asyncio', 85, 'Async I/O migration that raised throughput by 40%.'],
       ['gRPC', 70, 'Protobuf contracts for service-to-service calls.'],
       ['System design', 85, 'HLD/LLD for Console and the features I lead.'],
-      ['Microservices', 80, 'Console coordinates sandbox, production, VKYC and Superfin services.'],
+      ['Microservices', 80, 'Console coordinates sandbox, production, video and Superfin services.'],
       ['SQL', 70, 'PostgreSQL queries and reporting.'],
     ],
     'NoSQL & Data': [
@@ -440,7 +440,7 @@
       ['JWT & sessions', 92, 'Refresh-token rotation with Redis sessions.'],
       ['RBAC', 90, 'Role-based access across admin and client routes.'],
       ['2FA & Passkeys', 85, 'TOTP for admins and passkey login.'],
-      ['HMAC signing', 85, 'Every proxied request to the KYC APIs is signed.'],
+      ['HMAC signing', 85, 'Every proxied request to the backend APIs is signed.'],
     ],
     'Integrations': [
       ['Razorpay', 85, 'Recharge and billing for 5,000+ transactions.'],
